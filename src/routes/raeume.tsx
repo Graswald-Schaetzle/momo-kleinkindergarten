@@ -68,7 +68,7 @@ const slides: Slide[] = [
   },
   {
     type: "text",
-    text: "Weiches, warmes Licht statt kalter Lampen schenkt Geborgenheit. Jedes Kind hat sein eigenes kleines Himmelbett zum Träumen und eine gemütliche Hochebene zum Kuscheln und Entdecken.",
+    text: "Weiches, warmes Licht statt kalter Lampen schenkt Geborgenheit. Jedes Kind hat sein eigenes kleines Himmelbett zum Träumen, dazu gemütliche Kuschelecken zum Entdecken.",
   },
   {
     type: "photo",
