@@ -1,5 +1,15 @@
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselPrevious,
+  CarouselNext,
+  type CarouselApi,
+} from "@/components/ui/carousel";
+import { cn } from "@/lib/utils";
 import raeumeSpielregal from "@/assets/raeume-spielregal.jpg";
 import raeumeBad from "@/assets/raeume-bad.jpg";
 import raeumeGruppenraum from "@/assets/raeume-gruppenraum.jpg";
@@ -30,28 +40,48 @@ export const Route = createFileRoute("/raeume")({
   component: Raeume,
 });
 
-const fotos = [
+type Slide =
+  { type: "photo"; src: string; alt: string; href: string } | { type: "text"; text: string };
+
+const slides: Slide[] = [
   {
+    type: "photo",
     src: raeumeSpielregal,
     alt: "Kind spielt an der Holz-Kinderküche mit rosa Stoffdach",
     href: "https://www.instagram.com/p/DgNPP9vkXuD/",
   },
   {
+    type: "text",
+    text: "Unser Spielmaterial ist fast ausschließlich aus Holz und Naturmaterialien, inspiriert von Montessori und Waldorf, mit zauberhaftem Spielzeug von Grimms und Ostheimer.",
+  },
+  {
+    type: "photo",
     src: raeumeBad,
     alt: "Badezimmer mit zwei Waschbecken und Holzregalen",
     href: "https://www.instagram.com/p/DgNOw-qRin_/",
   },
   {
+    type: "photo",
     src: raeumeGruppenraum,
     alt: "Gruppenraum mit Vorhang, Rattansessel und Kindertischen",
     href: "https://www.instagram.com/p/DgNO8nIRnzW/",
   },
   {
+    type: "text",
+    text: "Weiches, warmes Licht statt kalter Lampen schenkt Geborgenheit. Jedes Kind hat sein eigenes kleines Himmelbett zum Träumen und eine gemütliche Hochebene zum Kuscheln und Entdecken.",
+  },
+  {
+    type: "photo",
     src: raeumeSchlafraum,
     alt: "Schlafraum mit drei Betten und roten Baldachinen",
     href: "https://www.instagram.com/p/DgNOjsBRtHt/",
   },
   {
+    type: "text",
+    text: "Unser Garten ist ein kleines Abenteuerreich: ein Ort zum Buddeln, Rutschen und Klettern, mit einer Matschküche und einem Barfußweg für die Sinne.",
+  },
+  {
+    type: "photo",
     src: raeumeGartenblick,
     alt: "Heller Raum mit Blick in den Garten",
     href: "https://www.instagram.com/momo.kleinkindergarten/",
@@ -59,6 +89,16 @@ const fotos = [
 ];
 
 function Raeume() {
+  const [api, setApi] = useState<CarouselApi>();
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    if (!api) return;
+
+    setCurrent(api.selectedScrollSnap());
+    api.on("select", () => setCurrent(api.selectedScrollSnap()));
+  }, [api]);
+
   return (
     <main className="min-h-screen pb-6">
       <SiteHeader showSlogan hideTagline />
@@ -75,57 +115,50 @@ function Raeume() {
             nicht starr, sondern wandelbar, immer bereit, sich den Bedürfnissen eurer Kinder
             anzupassen.
           </p>
-
-          <p>
-            Uns liegt jedes Detail am Herzen, von der Wandfarbe bis zum kleinsten Spielzeug. Bei
-            allem haben wir uns gefragt: Was fühlt sich für ein Kind warm, geborgen und wohlig an?
-            So wächst nach und nach ein Ort, der sich wirklich wie ein zweites Zuhause anfühlt.
-          </p>
-
-          <h3 className="text-center font-display text-base font-normal tracking-[0.04em] sm:text-base md:text-base">
-            Unsere Räume, mit ganz viel Herz
-          </h3>
-
-          <p>
-            Sanfte, warme Farben schaffen eine ruhige, gemütliche Atmosphäre. Unser Spielmaterial
-            ist fast ausschließlich aus Holz und Naturmaterialien, warm und schön anzufassen.
-            Inspiriert von Montessori und Waldorf haben wir mit viel Liebe ausgesucht, was die
-            Kinder umgibt, darunter zauberhaftes Spielzeug von Grimms und Ostheimer. Weiches, warmes
-            Licht statt kalter Lampen sorgt für Geborgenheit, wie zuhause. Jedes Kind bekommt sein
-            eigenes kleines Himmelbett zum Träumen, eine gemütliche Hochebene zum Kuscheln und
-            Entdecken sowie eine Puppenküche voller kleiner Familiengeschichten.
-          </p>
         </div>
 
-        <div className="mt-8 space-y-4 sm:space-y-4">
-          {fotos.map((foto) => (
-            <a
-              key={foto.href + foto.alt}
-              href={foto.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block overflow-hidden rounded-2xl transition-opacity hover:opacity-90"
-            >
-              <img
-                src={foto.src}
-                alt={foto.alt}
-                loading="lazy"
-                className="block w-full object-cover"
+        <div className="mt-8">
+          <Carousel setApi={setApi} className="mx-auto max-w-xs">
+            <CarouselContent>
+              {slides.map((slide, index) => (
+                <CarouselItem key={index}>
+                  {slide.type === "photo" ? (
+                    <a
+                      href={slide.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block aspect-[3/4] overflow-hidden rounded-2xl transition-opacity hover:opacity-90"
+                    >
+                      <img
+                        src={slide.src}
+                        alt={slide.alt}
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                      />
+                    </a>
+                  ) : (
+                    <div className="flex aspect-[3/4] w-full items-center justify-center rounded-2xl bg-[#f3e9da] px-6 text-center">
+                      <p className="text-sm leading-relaxed">{slide.text}</p>
+                    </div>
+                  )}
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="left-2 top-1/2 h-8 w-8 -translate-y-1/2 border-none bg-white/80 text-bordeaux hover:bg-white" />
+            <CarouselNext className="right-2 top-1/2 h-8 w-8 -translate-y-1/2 border-none bg-white/80 text-bordeaux hover:bg-white" />
+          </Carousel>
+
+          <div className="mt-3 flex justify-center gap-1.5">
+            {slides.map((_, index) => (
+              <span
+                key={index}
+                className={cn(
+                  "h-1.5 w-1.5 rounded-full transition-colors",
+                  index === current ? "bg-bordeaux" : "bg-bordeaux/25",
+                )}
               />
-            </a>
-          ))}
-        </div>
-
-        <div className="mt-8 space-y-6 text-justify text-sm leading-relaxed sm:space-y-4 sm:text-sm sm:leading-relaxed md:text-sm md:leading-relaxed">
-          <h3 className="text-center font-display text-base font-normal tracking-[0.04em] sm:text-base md:text-base">
-            Unser Garten, ein kleines Abenteuerreich
-          </h3>
-
-          <p>
-            Hier gibt es einen Ort zum Buddeln, Rutschen und Klettern, mit einer Matschküche zum
-            Experimentieren und einem Barfußweg, der die Sinne der Kinder auf spielerische Weise
-            weckt.
-          </p>
+            ))}
+          </div>
         </div>
 
         <p className="mt-6 text-center text-xs text-bordeaux/60">
