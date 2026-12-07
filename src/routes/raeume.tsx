@@ -66,7 +66,7 @@ function Raeume() {
         <h2 className="text-center font-display text-base font-normal tracking-[0.04em] sm:text-base md:text-base">
           Räume, die mit euren Kindern wachsen
         </h2>
-        <div className="mt-6 space-y-6 text-justify text-sm leading-relaxed sm:space-y-4 sm:text-sm sm:leading-relaxed md:text-sm md:leading-relaxed">
+        <div className="mt-6 text-justify text-sm leading-relaxed sm:text-sm sm:leading-relaxed md:text-sm md:leading-relaxed">
           <p>
             Unsere Räume sind lebendig und dürfen sich immer wieder verändern, sie wachsen mit euren
             Kindern mit. Wir haben bewusst auf Holzmöbel und Naturmaterialien gesetzt, die sich warm
