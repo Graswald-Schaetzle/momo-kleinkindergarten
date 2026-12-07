@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { Instagram } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import {
   Carousel,
@@ -106,16 +107,6 @@ function Raeume() {
         <h2 className="text-center font-display text-base font-normal tracking-[0.04em] sm:text-base md:text-base">
           Räume, die mit euren Kindern wachsen
         </h2>
-        <div className="mt-6 text-justify text-sm leading-relaxed sm:text-sm sm:leading-relaxed md:text-sm md:leading-relaxed">
-          <p>
-            Unsere Räume sind lebendig und dürfen sich immer wieder verändern, sie wachsen mit euren
-            Kindern mit. Wir haben bewusst auf Holzmöbel und Naturmaterialien gesetzt, die sich warm
-            und vertraut anfühlen. Bei der Farbwahl war uns wichtig, dass sie die Kinder beruhigt
-            und ihnen Geborgenheit schenkt, statt sie zu überreizen. So verstehen wir unsere Räume:
-            nicht starr, sondern wandelbar, immer bereit, sich den Bedürfnissen eurer Kinder
-            anzupassen.
-          </p>
-        </div>
 
         <div className="mt-8">
           <Carousel setApi={setApi} className="mx-auto max-w-xs">
@@ -161,17 +152,28 @@ function Raeume() {
           </div>
         </div>
 
-        <p className="mt-6 text-center text-xs text-bordeaux/60">
-          Mehr Einblicke gibt es auf{" "}
+        <div className="mt-6 text-justify text-sm leading-relaxed sm:text-sm sm:leading-relaxed md:text-sm md:leading-relaxed">
+          <p>
+            Unsere Räume sind lebendig und dürfen sich immer wieder verändern, sie wachsen mit euren
+            Kindern mit. Wir haben bewusst auf Holzmöbel und Naturmaterialien gesetzt, die sich warm
+            und vertraut anfühlen. Bei der Farbwahl war uns wichtig, dass sie die Kinder beruhigt
+            und ihnen Geborgenheit schenkt, statt sie zu überreizen. So verstehen wir unsere Räume:
+            nicht starr, sondern wandelbar, immer bereit, sich den Bedürfnissen eurer Kinder
+            anzupassen.
+          </p>
+        </div>
+
+        <p className="mt-6 flex items-center justify-center gap-1.5 text-center text-xs text-bordeaux/60">
+          <span>Mehr Einblicke gibt es auf</span>
           <a
             href="https://www.instagram.com/momo.kleinkindergarten/"
             target="_blank"
             rel="noopener noreferrer"
-            className="underline underline-offset-4"
+            className="inline-flex items-center gap-1 underline underline-offset-4"
           >
+            <Instagram size={14} strokeWidth={1.75} />
             Instagram
           </a>
-          .
         </p>
       </section>
     </main>
