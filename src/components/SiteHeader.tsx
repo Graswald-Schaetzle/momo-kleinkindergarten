@@ -24,6 +24,7 @@ const navItems: NavItem[] = [
   },
   { to: "/raeume", label: "RÄUME" },
   { to: "/preise", label: "PREISE" },
+  { to: "/freie-plaetze", label: "FREIE PLÄTZE" },
   { to: "/jobs", label: "JOBS" },
   { to: "/kontakt", label: "KONTAKT" },
 ];
