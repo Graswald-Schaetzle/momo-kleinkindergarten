@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DatenschutzRouteImport } from './routes/datenschutz'
+import { Route as FreiePlaetzeRouteImport } from './routes/freie-plaetze'
 import { Route as ImpressumRouteImport } from './routes/impressum'
 import { Route as JobsRouteImport } from './routes/jobs'
 import { Route as KontaktRouteImport } from './routes/kontakt'
@@ -34,6 +35,11 @@ const IndexRoute = IndexRouteImport.update({
 const DatenschutzRoute = DatenschutzRouteImport.update({
   id: '/datenschutz',
   path: '/datenschutz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FreiePlaetzeRoute = FreiePlaetzeRouteImport.update({
+  id: '/freie-plaetze',
+  path: '/freie-plaetze',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImpressumRoute = ImpressumRouteImport.update({
@@ -110,6 +116,7 @@ const PaedagogikTagesablaufRoute = PaedagogikTagesablaufRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/datenschutz': typeof DatenschutzRoute
+  '/freie-plaetze': typeof FreiePlaetzeRoute
   '/impressum': typeof ImpressumRoute
   '/jobs': typeof JobsRoute
   '/kontakt': typeof KontaktRoute
@@ -128,6 +135,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/datenschutz': typeof DatenschutzRoute
+  '/freie-plaetze': typeof FreiePlaetzeRoute
   '/impressum': typeof ImpressumRoute
   '/jobs': typeof JobsRoute
   '/kontakt': typeof KontaktRoute
@@ -146,6 +154,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/datenschutz': typeof DatenschutzRoute
+  '/freie-plaetze': typeof FreiePlaetzeRoute
   '/impressum': typeof ImpressumRoute
   '/jobs': typeof JobsRoute
   '/kontakt': typeof KontaktRoute
@@ -166,6 +175,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/datenschutz'
+    | '/freie-plaetze'
     | '/impressum'
     | '/jobs'
     | '/kontakt'
@@ -184,6 +194,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/datenschutz'
+    | '/freie-plaetze'
     | '/impressum'
     | '/jobs'
     | '/kontakt'
@@ -201,6 +212,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/datenschutz'
+    | '/freie-plaetze'
     | '/impressum'
     | '/jobs'
     | '/kontakt'
@@ -220,6 +232,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DatenschutzRoute: typeof DatenschutzRoute
+  FreiePlaetzeRoute: typeof FreiePlaetzeRoute
   ImpressumRoute: typeof ImpressumRoute
   JobsRoute: typeof JobsRoute
   KontaktRoute: typeof KontaktRoute
@@ -245,6 +258,13 @@ declare module '@tanstack/react-router' {
       path: '/datenschutz'
       fullPath: '/datenschutz'
       preLoaderRoute: typeof DatenschutzRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/freie-plaetze': {
+      id: '/freie-plaetze'
+      path: '/freie-plaetze'
+      fullPath: '/freie-plaetze'
+      preLoaderRoute: typeof FreiePlaetzeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/impressum': {
@@ -371,6 +391,7 @@ const PaedagogikRouteWithChildren = PaedagogikRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DatenschutzRoute: DatenschutzRoute,
+  FreiePlaetzeRoute: FreiePlaetzeRoute,
   ImpressumRoute: ImpressumRoute,
   JobsRoute: JobsRoute,
   KontaktRoute: KontaktRoute,
