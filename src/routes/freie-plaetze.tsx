@@ -40,14 +40,14 @@ function FreiePlaetze() {
 
       <section className="mx-auto max-w-xl px-6 pt-12 text-bordeaux sm:px-10 md:px-14">
         <h1 className="text-center font-display text-xl font-normal leading-snug tracking-[0.04em] sm:text-xl md:text-xl">
-          Noch ein freier Platz bei uns
+          Bei uns ist noch Platz für euch
         </h1>
 
         <div className="mt-6 space-y-6 text-justify text-sm leading-relaxed sm:space-y-4 sm:text-sm sm:leading-relaxed md:text-sm md:leading-relaxed">
           <p>
-            Bei uns ist aktuell noch ein Platz frei, mit Eingewöhnungsstart im März, April oder Mai.
-            Wenn ihr für euer Kind einen Ort sucht, der sich warm, geborgen und familiär anfühlt,
-            freuen wir uns sehr, von euch zu hören.
+            Aktuell haben wir noch drei freie Plätze, mit Eingewöhnungsstart im März, April oder
+            Mai. Wenn ihr für euer Kind einen Ort sucht, der sich warm, geborgen und familiär
+            anfühlt, freuen wir uns sehr, von euch zu hören.
           </p>
 
           <p>
