@@ -50,6 +50,11 @@ function FreiePlaetze() {
             freuen wir uns sehr, von euch zu hören.
           </p>
 
+          <p>
+            Wir sind ein freier, von der Gemeinde unabhängiger Träger. Eure Anmeldung läuft deshalb
+            ausschließlich direkt über uns, nicht über das Anmeldeportal der Gemeinde.
+          </p>
+
           <h2 className="text-center font-display text-base font-normal tracking-[0.04em] sm:text-base md:text-base">
             So läuft die Bewerbung bei uns ab
           </h2>
