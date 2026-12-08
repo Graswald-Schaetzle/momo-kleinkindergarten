@@ -66,7 +66,7 @@ function FreiePlaetze() {
                   {index + 1}
                 </span>
                 <span className="pt-0.5">
-                  {index === 0 ? (
+                  {index === 0 && (
                     <>
                       Schreibt uns eine E-Mail an{" "}
                       <a
@@ -77,9 +77,22 @@ function FreiePlaetze() {
                       </a>
                       , mit dem Geburtsdatum eures Kindes und eurem gewünschten Eingewöhnungsbeginn.
                     </>
-                  ) : (
-                    text
                   )}
+                  {index === 1 && (
+                    <>
+                      {text} Habt ihr danach weiterhin Interesse, lasst ihr uns einfach das{" "}
+                      <a
+                        href="/dokumente/anmeldebogen.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline underline-offset-4"
+                      >
+                        ausgefüllte Anmeldeformular
+                      </a>{" "}
+                      zukommen.
+                    </>
+                  )}
+                  {index !== 0 && index !== 1 && text}
                 </span>
               </li>
             ))}
