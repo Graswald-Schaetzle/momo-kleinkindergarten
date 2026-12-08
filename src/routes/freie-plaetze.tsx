@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
+import zeichnungKindBlume from "@/assets/zeichnung-kind-blume.webp";
 
 export const Route = createFileRoute("/freie-plaetze")({
   staticData: { sitemap: true },
@@ -54,6 +55,13 @@ function FreiePlaetze() {
             Wir sind ein freier, von der Gemeinde unabhängiger Träger. Eure Anmeldung läuft deshalb
             ausschließlich direkt über uns, nicht über das Anmeldeportal der Gemeinde.
           </p>
+
+          <img
+            src={zeichnungKindBlume}
+            alt="Aquarellzeichnung eines Kindes, das eine große gelbe Blume hochhält"
+            loading="lazy"
+            className="mx-auto w-40 select-none sm:w-36"
+          />
 
           <h2 className="text-center font-display text-base font-normal tracking-[0.04em] sm:text-base md:text-base">
             So läuft die Bewerbung bei uns ab
