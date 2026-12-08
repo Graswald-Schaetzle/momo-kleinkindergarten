@@ -46,11 +46,17 @@ function FreiePlaetze() {
 
         <style>{`
           @keyframes momo-hop {
-            0%, 100% { transform: translateY(0) rotate(-2deg); }
-            50% { transform: translateY(-16px) rotate(2deg); }
+            0%   { transform: translateY(0) rotate(-1deg); }
+            10%  { transform: translateY(2px) rotate(-2deg) scaleY(0.97); }
+            28%  { transform: translateY(-17px) rotate(2deg); }
+            50%  { transform: translateY(0) rotate(0deg); }
+            60%  { transform: translateY(2px) rotate(2deg) scaleY(0.97); }
+            78%  { transform: translateY(-12px) rotate(-2deg); }
+            100% { transform: translateY(0) rotate(-1deg); }
           }
           .momo-hop {
-            animation: momo-hop 1.1s ease-in-out infinite;
+            transform-origin: bottom center;
+            animation: momo-hop 1.3s ease-in-out infinite;
           }
           @media (prefers-reduced-motion: reduce) {
             .momo-hop { animation: none; }
