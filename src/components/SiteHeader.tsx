@@ -229,7 +229,7 @@ function NavItemWithChildren({
         }`}
       >
         {item.label}
-        <span className="ml-2 inline-block text-sm align-middle transition-transform duration-300">
+        <span className="ml-2 inline-block text-sm align-middle transition-transform duration-300 sm:ml-4 md:ml-5">
           {expanded ? "−" : "+"}
         </span>
       </button>
