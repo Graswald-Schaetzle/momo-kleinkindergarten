@@ -109,7 +109,7 @@ function FreiePlaetze() {
                 rel="noopener noreferrer"
                 className="underline underline-offset-4"
               >
-                Eingewöhnungsformular (PDF)
+                Unser Eingewöhnungskonzept (PDF)
               </a>
             </li>
           </ul>
