@@ -44,6 +44,19 @@ function FreiePlaetze() {
           Bei uns ist noch Platz für euch
         </h1>
 
+        <style>{`
+          @keyframes momo-hop {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-16px) rotate(2deg); }
+          }
+          .momo-hop {
+            animation: momo-hop 1.1s ease-in-out infinite;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .momo-hop { animation: none; }
+          }
+        `}</style>
+
         <div className="mt-6 space-y-6 text-justify text-sm leading-relaxed sm:space-y-4 sm:text-sm sm:leading-relaxed md:text-sm md:leading-relaxed">
           <p>
             Aktuell haben wir noch drei freie Plätze, mit Eingewöhnungsstart im März, April oder Mai
@@ -58,9 +71,9 @@ function FreiePlaetze() {
 
           <img
             src={zeichnungKindBlume}
-            alt="Aquarellzeichnung eines Kindes, das eine große gelbe Blume hochhält"
+            alt="Aquarellzeichnung eines Kindes, das vor Freude mit einer großen gelben Blume hüpft"
             loading="lazy"
-            className="mx-auto w-40 select-none sm:w-36"
+            className="momo-hop mx-auto w-40 select-none sm:w-36"
           />
 
           <h2 className="text-center font-display text-base font-normal tracking-[0.04em] sm:text-base md:text-base">
