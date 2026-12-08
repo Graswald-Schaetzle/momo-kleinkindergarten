@@ -28,7 +28,7 @@ export const Route = createFileRoute("/freie-plaetze")({
 const schritte: string[] = [
   "Schreibt uns eine E-Mail mit dem Geburtsdatum eures Kindes und eurem gewünschten Eingewöhnungsbeginn.",
   "Wir melden uns bei euch zurück und vereinbaren gemeinsam einen Kennenlerntermin, bei dem ihr uns und unsere Räumlichkeiten in Ruhe kennenlernen könnt.",
-  "Wenn es für beide Seiten passt, bekommt ihr euren Vertrag zugeschickt.",
+  "Wenn es für beide Seiten passt, bekommt ihr euren Vertrag zugeschickt. Sobald ihr ihn unterschrieben an uns zurückgeschickt habt, ist euer Platz bei uns sicher.",
   "Es folgt das Eingewöhnungsgespräch, in dem wir alles Weitere gemeinsam besprechen.",
   "Und dann startet eure Eingewöhnung.",
 ];
