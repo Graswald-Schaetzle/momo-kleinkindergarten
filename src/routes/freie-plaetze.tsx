@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import zeichnungKindBlume from "@/assets/zeichnung-kind-blume.webp";
@@ -10,7 +11,7 @@ export const Route = createFileRoute("/freie-plaetze")({
       {
         name: "description",
         content:
-          "Freie Plätze im MOMO Kleinkindergarten Remseck mit Eingewöhnungsstart im März, April oder Mai 2027. So läuft die Bewerbung bei uns ab.",
+          "Freie Plätze im MOMO Kleinkindergarten Remseck mit Eingewöhnungsstart im März, April oder Mai 2027. So läuft die Anmeldung bei uns ab.",
       },
       { property: "og:title", content: "Freie Plätze — MOMO Kleinkindergarten Remseck" },
       {
@@ -26,12 +27,29 @@ export const Route = createFileRoute("/freie-plaetze")({
   component: FreiePlaetze,
 });
 
-const schritte: string[] = [
-  "Schreibt uns eine E-Mail mit dem Geburtsdatum eures Kindes und eurem gewünschten Eingewöhnungsbeginn.",
-  "Wir melden uns bei euch zurück und vereinbaren gemeinsam einen Kennenlerntermin, bei dem ihr uns und unsere Räumlichkeiten in Ruhe kennenlernen könnt.",
-  "Wenn es für beide Seiten passt, bekommt ihr euren Vertrag zugeschickt. Sobald ihr ihn unterschrieben an uns zurückgeschickt habt, ist euer Platz bei uns sicher.",
-  "Es folgt das Eingewöhnungsgespräch, in dem wir alles Weitere gemeinsam besprechen.",
-  "Und dann startet eure Eingewöhnung.",
+const schritte: ReactNode[] = [
+  <>
+    Schreibt uns eine E-Mail an{" "}
+    <a href="mailto:leitung@momo-kleinkindergarten.com" className="underline underline-offset-4">
+      leitung@momo-kleinkindergarten.com
+    </a>
+    . Nennt uns darin das Geburtsdatum eures Kindes und euren gewünschten Eingewöhnungsbeginn.
+  </>,
+  "Wir melden uns bei euch und vereinbaren einen Kennenlerntermin. Dabei könnt ihr uns und unsere Räume in Ruhe kennenlernen.",
+  <>
+    Möchtet ihr euer Kind danach gerne bei uns anmelden, schickt uns einfach das{" "}
+    <a
+      href="/dokumente/anmeldebogen.pdf"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="underline underline-offset-4"
+    >
+      ausgefüllte Anmeldeformular
+    </a>
+    .
+  </>,
+  "Anschließend bekommt ihr euren Betreuungsvertrag von uns. Sobald er unterschrieben bei uns ankommt, ist euer Platz fest für euch reserviert.",
+  "In einem gemeinsamen Eingewöhnungsgespräch bereiten wir alles in Ruhe vor, und dann darf euer Kind endlich bei uns ankommen.",
 ];
 
 function FreiePlaetze() {
@@ -64,49 +82,21 @@ function FreiePlaetze() {
           />
 
           <h2 className="text-center font-display text-base font-normal tracking-[0.04em] sm:text-base md:text-base">
-            So läuft die Bewerbung bei uns ab
+            So läuft die Anmeldung bei uns ab
           </h2>
 
           <ol className="space-y-3 text-left">
-            {schritte.map((text, index) => (
-              <li key={text.slice(0, 24)} className="flex items-start gap-3">
+            {schritte.map((content, index) => (
+              <li key={`schritt-${index}`} className="flex items-start gap-3">
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-bordeaux/40 font-display text-sm font-bold">
                   {index + 1}
                 </span>
-                <span className="pt-0.5">
-                  {index === 0 && (
-                    <>
-                      Schreibt uns eine E-Mail an{" "}
-                      <a
-                        href="mailto:leitung@momo-kleinkindergarten.com"
-                        className="underline underline-offset-4"
-                      >
-                        leitung@momo-kleinkindergarten.com
-                      </a>
-                      , mit dem Geburtsdatum eures Kindes und eurem gewünschten Eingewöhnungsbeginn.
-                    </>
-                  )}
-                  {index === 1 && (
-                    <>
-                      {text} Habt ihr danach weiterhin Interesse, lasst ihr uns einfach das{" "}
-                      <a
-                        href="/dokumente/anmeldebogen.pdf"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline underline-offset-4"
-                      >
-                        ausgefüllte Anmeldeformular
-                      </a>{" "}
-                      zukommen.
-                    </>
-                  )}
-                  {index !== 0 && index !== 1 && text}
-                </span>
+                <span className="pt-0.5">{content}</span>
               </li>
             ))}
           </ol>
 
-          <p>Wir freuen uns darauf, euch und euer Kind kennenzulernen!</p>
+          <p>Wir freuen uns darauf, euch und vor allem euer Kind kennenzulernen!</p>
         </div>
 
         <div className="mt-8 space-y-2 border-t border-bordeaux/20 pt-6">
