@@ -9,7 +9,7 @@ export const Route = createFileRoute("/freie-plaetze")({
       {
         name: "description",
         content:
-          "Freie Plätze im MOMO Kleinkindergarten Remseck mit Eingewöhnungsstart im März, April oder Mai. So läuft die Bewerbung bei uns ab.",
+          "Freie Plätze im MOMO Kleinkindergarten Remseck mit Eingewöhnungsstart im März, April oder Mai 2027. So läuft die Bewerbung bei uns ab.",
       },
       { property: "og:title", content: "Freie Plätze — MOMO Kleinkindergarten Remseck" },
       {
@@ -45,8 +45,8 @@ function FreiePlaetze() {
 
         <div className="mt-6 space-y-6 text-justify text-sm leading-relaxed sm:space-y-4 sm:text-sm sm:leading-relaxed md:text-sm md:leading-relaxed">
           <p>
-            Aktuell haben wir noch drei freie Plätze, mit Eingewöhnungsstart im März, April oder
-            Mai. Wenn ihr für euer Kind einen Ort sucht, der sich warm, geborgen und familiär
+            Aktuell haben wir noch drei freie Plätze, mit Eingewöhnungsstart im März, April oder Mai
+            2027. Wenn ihr für euer Kind einen Ort sucht, der sich warm, geborgen und familiär
             anfühlt, freuen wir uns sehr, von euch zu hören.
           </p>
 
