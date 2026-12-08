@@ -182,10 +182,10 @@ export function BriefAnimation({
             loading="lazy"
             className="block w-full"
           />
-          <p className="absolute bottom-[58%] left-1/2 w-full -translate-x-1/2 text-center font-display leading-snug tracking-[0.12em] text-ink/70">
-            <span className="font-medium text-sm sm:text-base">{name}</span>
+          <p className="absolute bottom-[58%] left-1/2 w-full -translate-x-1/2 text-center font-display leading-snug tracking-[0.1em] text-ink/70 sm:tracking-[0.12em]">
+            <span className="font-medium text-xs sm:text-base">{name}</span>
             <br />
-            <span className="text-xs sm:text-sm">{role}</span>
+            <span className="text-[9px] sm:text-sm">{role}</span>
           </p>
           <div className="brief-stamp absolute bottom-[18%] left-1/2 w-[44%] text-ink">
             <div className="brief-stamp-ring">
@@ -200,10 +200,10 @@ export function BriefAnimation({
             loading="lazy"
             className="block w-full"
           />
-          <p className="absolute bottom-[58%] left-1/2 w-full -translate-x-1/2 text-center font-display leading-snug tracking-[0.12em] text-ink/70">
-            <span className="font-medium text-sm sm:text-base">{name}</span>
+          <p className="absolute bottom-[58%] left-1/2 w-full -translate-x-1/2 text-center font-display leading-snug tracking-[0.1em] text-ink/70 sm:tracking-[0.12em]">
+            <span className="font-medium text-xs sm:text-base">{name}</span>
             <br />
-            <span className="text-xs sm:text-sm">{role}</span>
+            <span className="text-[9px] sm:text-sm">{role}</span>
           </p>
           <div className="brief-stamp absolute bottom-[7%] left-1/2 w-[44%] text-ink">
             <div className="brief-stamp-ring">
