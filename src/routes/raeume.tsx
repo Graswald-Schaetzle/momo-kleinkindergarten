@@ -15,7 +15,6 @@ import raeumeSpielregal from "@/assets/raeume-spielregal.jpg";
 import raeumeBad from "@/assets/raeume-bad.jpg";
 import raeumeGruppenraum from "@/assets/raeume-gruppenraum.jpg";
 import raeumeSchlafraum from "@/assets/raeume-schlafraum.jpg";
-import raeumeGartenblick from "@/assets/raeume-gartenblick.jpg";
 
 export const Route = createFileRoute("/raeume")({
   staticData: { sitemap: true },
@@ -80,12 +79,6 @@ const slides: Slide[] = [
   {
     type: "text",
     text: "Unser Garten ist ein kleines Abenteuerreich: ein Ort zum Buddeln, Rutschen und Klettern, mit einer Matschküche und einem Barfußweg für die Sinne.",
-  },
-  {
-    type: "photo",
-    src: raeumeGartenblick,
-    alt: "Heller Raum mit Blick in den Garten",
-    href: "https://www.instagram.com/momo.kleinkindergarten/",
   },
 ];
 
